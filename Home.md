@@ -25,36 +25,39 @@
 * Glide digunakan untuk memuat gambar melalui internet
 
 5. parcelable
-`data class MarsProperty(`
-		`val id : String,`
-		`// used to map img_src from the JSON to imgSrcUrl in our class`
-		`@json(name = "img_src") val imgSrcUrl : String,`
-		`val type : String,`
-		`val price : Double) : Parcelable{`
-	`constructor(parcel : Parcel) : this(`
-			`parcel.readString(),`
-			`parcel.readString(),`
-			`parcel.readString(),`
-			`parcel.readString()){`
-	`}`
 
-	`override fun writeToParcel(parcel : Parcel, flags : Int){`
-    	    `parcel.writeString(id)`
-    	    `parcel.writeString(imgSrcUrl)`
-    	    `parcel.writeString(type)`
-    	    `parcel.writeString(price)`
-	`}`
+```
+data class MarsProperty(
+		val id : String,
+		// used to map img_src from the JSON to imgSrcUrl in our class
+		@json(name = "img_src") val imgSrcUrl : String,
+		val type : String,
+		val price : Double) : Parcelable{
+	constructor(parcel : Parcel) : this(
+			parcel.readString(),
+			parcel.readString(),
+			parcel.readString(),
+			parcel.readString()){
+	}
 
-        `override fun describeContents(): Int{`
-    	    `return 0`
-	`}`
+	override fun writeToParcel(parcel : Parcel, flags : Int){
+    	    parcel.writeString(id)
+    	    parcel.writeString(imgSrcUrl)
+    	    parcel.writeString(type)
+    	    parcel.writeString(price)
+	}
 
-	`companion object CREATOR : Parcelable.Creator<MarsProperty>{`
-    	    `override fun createFromParcel(parcel : Parcel) : MarsProperty{`
-        	`return MarsProperty(parcel)`
-    	`}`
-    	    `override fun newArray(size : Int): Array<MarsProperty?>{`
-        	`return arrayOfNulls(size)`
-    	`}`
-    `}`
-`}`
+        override fun describeContents(): Int{
+    	    return 0
+	}
+
+	companion object CREATOR : Parcelable.Creator<MarsProperty>{
+    	    override fun createFromParcel(parcel : Parcel) : MarsProperty{
+        	return MarsProperty(parcel)
+    	}
+    	    override fun newArray(size : Int): Array<MarsProperty?>{
+        	return arrayOfNulls(size)
+    	}
+    }
+}
+```
